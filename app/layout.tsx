@@ -14,8 +14,11 @@ const fraunces = Fraunces({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+  ?? (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://figurinhas-pro-vendas.sacrament1102.chatgpt.site"),
+  metadataBase: new URL(siteUrl),
   title: "StoryKit 14K | Biblioteca visual para Stories",
   description:
     "Mais de 14 mil figurinhas organizadas para criar Stories com mais ritmo, presença e consistência.",

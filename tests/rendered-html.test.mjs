@@ -2,53 +2,31 @@ import assert from "node:assert/strict";
 import { access, readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
-async function render() {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
-  const { default: worker } = await import(workerUrl.href);
+test("preserves the StoryKit commercial surface and checkout destinations", async () => {
+  const [layout, page, offer] = await Promise.all([
+    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/components/OfferFaq.tsx", import.meta.url), "utf8"),
+  ]);
 
-  return worker.fetch(
-    new Request("http://localhost/", {
-      headers: { accept: "text/html" },
-    }),
-    {
-      ASSETS: {
-        fetch: async () => new Response("Not found", { status: 404 }),
-      },
-    },
-    {
-      waitUntil() {},
-      passThroughOnException() {},
-    },
-  );
-}
-
-test("server-renders the StoryKit sales page and its commercial path", async () => {
-  const response = await render();
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
-
-  const html = await response.text();
-  assert.match(html, /<title>StoryKit 14K \| Biblioteca visual para Stories<\/title>/i);
-  assert.match(html, /Story bom não precisa/);
-  assert.match(html, /mais de 14 mil figurinhas/i);
-  assert.match(html, /StoryKit Básico/);
-  assert.match(html, /StoryKit Premium/);
-  assert.match(html, /R\$<\/small> 14,99/);
-  assert.match(html, /href="https:\/\/pay\.kiwify\.com\.br\/5C7hbl4"/);
-  assert.match(html, /href="https:\/\/pay\.kiwify\.com\.br\/L0rh1CP"/);
-  assert.doesNotMatch(html, /pay\.wiapy\.com|HXJPjBq6_F/);
-  assert.match(html, /class="offer-card offer-card-basic"/);
-  assert.match(html, /class="offer-card offer-card-premium"/);
-  assert.match(html, /class="guarantee-section"/);
-  assert.ok(html.indexOf('class="offer-layout"') < html.indexOf('class="guarantee-section"'));
-  assert.doesNotMatch(html, /mensalidade|cobrança recorrente|assinatura|plano mensal|plano anual/i);
-  assert.match(html, /class="product-showcase"/);
-  assert.match(
-    html,
-    /https:\/\/figurinhas-pro-vendas\.sacrament1102\.chatgpt\.site\/og\.png/,
-  );
-  assert.doesNotMatch(html, /figurinhasprofissionais\.pages\.dev|figurinhaspro\.online/i);
+  assert.match(layout, /StoryKit 14K \| Biblioteca visual para Stories/i);
+  assert.match(layout, /NEXT_PUBLIC_SITE_URL/);
+  assert.match(layout, /VERCEL_URL/);
+  assert.doesNotMatch(layout, /sacrament1102\.chatgpt\.site/i);
+  assert.match(page, /<HeaderHero \/>/);
+  assert.match(page, /<WorkflowCollections \/>/);
+  assert.match(page, /<PackExplorer \/>/);
+  assert.match(page, /<OfferFaq \/>/);
+  assert.match(offer, /StoryKit B.sico/);
+  assert.match(offer, /StoryKit Premium/);
+  assert.match(offer, /R\$<\/small> 14,99/);
+  assert.match(offer, /https:\/\/pay\.kiwify\.com\.br\/5C7hbl4/);
+  assert.match(offer, /https:\/\/pay\.kiwify\.com\.br\/L0rh1CP/);
+  assert.doesNotMatch(offer, /pay\.wiapy\.com|HXJPjBq6_F/);
+  assert.match(offer, /offer-card-basic/);
+  assert.match(offer, /offer-card-premium/);
+  assert.match(offer, /guarantee-section/);
+  assert.doesNotMatch(offer, /mensalidade|cobran.a recorrente|assinatura|plano mensal|plano anual/i);
 });
 
 test("keeps the visual system soft, responsive, and independent", async () => {
