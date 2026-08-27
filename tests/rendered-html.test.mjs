@@ -3,10 +3,11 @@ import { access, readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
 test("preserves the StoryKit commercial surface and checkout destinations", async () => {
-  const [layout, page, offer] = await Promise.all([
+  const [layout, page, offer, premiumStack] = await Promise.all([
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/components/OfferFaq.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/components/PremiumStack.tsx", import.meta.url), "utf8"),
   ]);
 
   assert.match(layout, /StoryKit 14K \| Biblioteca visual para Stories/i);
@@ -16,6 +17,7 @@ test("preserves the StoryKit commercial surface and checkout destinations", asyn
   assert.match(page, /<HeaderHero \/>/);
   assert.match(page, /<WorkflowCollections \/>/);
   assert.match(page, /<PackExplorer \/>/);
+  assert.match(page, /<PremiumStack \/>/);
   assert.match(page, /<OfferFaq \/>/);
   assert.match(offer, /StoryKit B.sico/);
   assert.match(offer, /StoryKit Premium/);
@@ -27,6 +29,9 @@ test("preserves the StoryKit commercial surface and checkout destinations", asyn
   assert.match(offer, /offer-card-premium/);
   assert.match(offer, /guarantee-section/);
   assert.doesNotMatch(offer, /mensalidade|cobran.a recorrente|assinatura|plano mensal|plano anual/i);
+  assert.match(premiumStack, /Biblioteca principal/);
+  assert.match(premiumStack, /Templates editáveis/);
+  assert.match(premiumStack, /Acesso que acompanha você/);
 });
 
 test("keeps the visual system soft, responsive, and independent", async () => {

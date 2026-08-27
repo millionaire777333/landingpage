@@ -90,6 +90,37 @@ export default function HeaderHero() {
         />
         <figcaption>Uma biblioteca visual pensada para rotina, negócio e conversa.</figcaption>
       </figure>
+
+      <section className="story-uses" aria-labelledby="story-uses-title">
+        <div className="story-uses-intro">
+          <p className="eyebrow">Veja a biblioteca em ação</p>
+          <h2 id="story-uses-title">A mesma ideia ganha outro ritmo quando encontra o elemento certo.</h2>
+        </div>
+        <div className="story-use-grid">
+          <article className="story-use-card story-use-sales">
+            <span className="story-use-label">OFERTA</span>
+            <p>Uma foto de produto</p>
+            <strong>+ contexto<br />+ direção</strong>
+            <b>agenda aberta</b>
+            <i>chama no direct →</i>
+          </article>
+          <article className="story-use-card story-use-routine">
+            <span className="story-use-label">BASTIDOR</span>
+            <p>Uma cena comum</p>
+            <strong>+ presença<br />+ personalidade</strong>
+            <b>por aqui hoje</b>
+            <i>feito com carinho</i>
+          </article>
+          <article className="story-use-card story-use-talk">
+            <span className="story-use-label">CONVERSA</span>
+            <p>Uma pergunta simples</p>
+            <strong>+ convite<br />+ interação</strong>
+            <b>me conta?</b>
+            <i>responde aqui ↓</i>
+          </article>
+        </div>
+        <p className="story-uses-note">Escolha um contexto, combine com seu conteúdo e deixe o visual trabalhar junto com a sua mensagem.</p>
+      </section>
     </>
   );
 }

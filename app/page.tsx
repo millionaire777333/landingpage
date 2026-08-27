@@ -1,6 +1,7 @@
 import HeaderHero from "./components/HeaderHero";
 import OfferFaq from "./components/OfferFaq";
 import PackExplorer from "./components/PackExplorer";
+import PremiumStack from "./components/PremiumStack";
 import WorkflowCollections from "./components/WorkflowCollections";
 
 export default function Home() {
@@ -9,6 +10,7 @@ export default function Home() {
       <HeaderHero />
       <WorkflowCollections />
       <PackExplorer />
+      <PremiumStack />
       <OfferFaq />
     </main>
   );

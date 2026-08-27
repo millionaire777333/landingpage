@@ -40,7 +40,7 @@ export default function WorkflowCollections() {
         <div className="section-head section-head-left">
           <p className="eyebrow">Um acervo que acompanha sua rotina</p>
           <h2>Conteúdo para o calendário — e para o negócio.</h2>
-          <p>As coleções cobrem momentos de venda, relacionamento, bastidor e presença pessoal sem prender você a um único estilo.</p>
+          <p>As coleções percorrem venda, relacionamento, bastidor e presença pessoal para você não depender do mesmo tipo de Story todos os dias.</p>
         </div>
 
         <div className="bento-grid">
@@ -79,6 +79,20 @@ export default function WorkflowCollections() {
             <div className="tone-row"><span>delicado</span><span>direto</span><span>divertido</span><span>profissional</span></div>
           </article>
         </div>
+
+        <div className="category-cloud" aria-label="Mais contextos disponíveis na biblioteca">
+          <span>beleza e autocuidado</span>
+          <span>café e alimentação</span>
+          <span>treino e bem-estar</span>
+          <span>viagens</span>
+          <span>profissões</span>
+          <span>pequenos negócios</span>
+          <span>datas especiais</span>
+          <span>frases e reações</span>
+          <span>chamadas para ação</span>
+          <span>lifestyle</span>
+        </div>
+        <p className="collections-note">Do aviso rápido à sequência planejada: o acervo foi feito para você sempre ter onde procurar antes de criar do zero.</p>
       </section>
     </>
   );
